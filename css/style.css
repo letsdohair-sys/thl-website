@@ -1,0 +1,765 @@
+/* ============================================
+   THE HAIR LOUNGE by Nickita
+   Editorial minimalism — white-forward, black type,
+   gold used only as a whisper. Imagery carries the page.
+   ============================================ */
+:root {
+  --paper:        #DDCCB8;
+  --paper-warm:   #D2C0A9;
+  --ink:          #1A150E;
+  --ink-soft:     #574C3D;
+  --ink-faint:    #5F5140;
+  --rule:         rgba(26,21,14,0.16);
+  --rule-strong:  #111111;
+  --gold:         #A98040;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body:    'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --container: 1440px;
+  --gutter: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: url('../assets/paper.jpg');
+  background-size: 512px 512px;
+  background-repeat: repeat;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* Type: display serif is used sparingly and always large. */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+/* The utility voice of the whole site: thin, uppercase, widely tracked. */
+.eyebrow,
+.nav__links,
+.btn,
+.footer h4,
+.path-card span,
+.service-group-title,
+.testimonial__name {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-weight: 400;
+}
+
+.eyebrow { font-size: 0.66rem; color: var(--ink-faint); }
+.script { font-style: italic; }
+
+a:focus-visible, button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 720px) { :root { --gutter: 22px; } }
+
+.hairline { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+.section { padding: 150px 0; background: transparent; }
+.section--tight { padding: 90px 0; }
+.section--alt { background: rgba(26,21,14,0.045); }
+
+/* ---------- Reveal ---------- */
+/* Visible by default so content is never lost if JS fails or is slow.
+   The .js class is added by main.js before paint, which arms the animation. */
+.reveal { opacity: 1; transform: none; transition: opacity 1.1s ease, transform 1.1s ease; }
+.js .reveal { opacity: 0; transform: translateY(20px); }
+.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Buttons: a rule and a word. Nothing more. ---------- */
+.btn {
+  display: inline-block;
+  padding: 15px 42px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.btn:hover { background: var(--ink); color: #EFE7DA; }
+
+.btn--solid { background: var(--ink); color: #EFE7DA; }
+.btn--solid:hover { background: transparent; color: var(--ink); }
+
+/* Text link with a rule under it — Chanel's quietest call to action */
+.link-rule {
+  display: inline-block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 5px;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px var(--gutter);
+  background-color: rgba(221,204,184,0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s ease;
+}
+.nav.is-scrolled { border-color: var(--rule); }
+
+.nav__logo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.nav__logo strong { font-weight: 300; }
+
+.nav__links {
+  display: flex;
+  gap: 44px;
+  list-style: none;
+  margin: 0; padding: 0;
+  font-size: 0.66rem;
+}
+.nav__links a { position: relative; padding-bottom: 3px; color: var(--ink); }
+.nav__links a::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--ink);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.nav__links a:hover::after, .nav__links a.is-active::after { transform: scaleX(1); }
+
+.nav__toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav__toggle span { display: block; width: 22px; height: 1px; background: var(--ink); margin: 6px 0; }
+
+@media (max-width: 900px) {
+  .nav__links {
+    position: fixed;
+    top: 0; right: 0;
+    height: 100vh;
+    width: min(80vw, 340px);
+    background-color: #DDCCB8;
+    background-image: url('../assets/paper.jpg');
+    background-size: 512px 512px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    gap: 32px;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(.65,0,.35,1);
+    border-left: 1px solid var(--rule);
+  }
+  .nav__links.is-open { transform: translateX(0); }
+  .nav__toggle { display: block; z-index: 600; }
+}
+
+/* ============================================
+   Intro — the logo, centred on white, nothing else.
+   ============================================ */
+/* ============================================
+   Landing — the whole entrance in one place.
+   The logo reveals and the icons cascade in on
+   their own the moment the page loads — no click
+   required. Sound attempts to play automatically;
+   browsers may block that on a first visit, so a
+   small sound toggle stays available regardless.
+   ============================================ */
+
+/* Soft vignette as the reveal settles — corners recede, centre holds focus */
+.landing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 38%, rgba(0,0,0,0) 38%, rgba(26,21,14,0.11) 100%);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.landing.is-started::before { opacity: 1; }
+
+/* ---------- The reveal: full-size logo, brush-wipe + gold sweep ---------- */
+.landing__reveal {
+  position: relative;
+  width: min(78vw, 620px);
+}
+.landing__logo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.js .landing__logo { clip-path: inset(0 100% 0 0); }
+.landing.is-started .landing__logo {
+  animation: landingWipe 2.3s cubic-bezier(.22,.61,.24,1) 0.1s forwards;
+}
+@keyframes landingWipe { to { clip-path: inset(0 0 0 0); } }
+
+.landing__bristle {
+  position: absolute;
+  top: 6%; bottom: 6%;
+  width: 2px;
+  background: linear-gradient(transparent, #A98040 12%, #D8B678 50%, #A98040 88%, transparent);
+  box-shadow: 0 0 16px 2px rgba(169,128,64,0.4);
+  left: 0;
+  opacity: 0;
+}
+.landing.is-started .landing__bristle {
+  animation: landingBristle 2.3s cubic-bezier(.22,.61,.24,1) 0.1s forwards;
+}
+@keyframes landingBristle { from { left: 0; opacity: 1; } to { left: 100%; opacity: 0; } }
+
+/* Skip: jumps straight to the fully-revealed state, no animation, no sound */
+.landing__skip {
+  position: absolute;
+  bottom: 42px; right: var(--gutter);
+  z-index: 6;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(26,21,14,0.4);
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color 0.4s ease;
+}
+.landing__skip:hover { color: rgba(26,21,14,0.9); }
+
+/* Sound toggle */
+.landing__sound {
+  position: absolute;
+  bottom: 42px; left: var(--gutter);
+  z-index: 6;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(26,21,14,0.25);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.4s ease, background 0.4s ease;
+}
+.js .landing__sound { opacity: 0; }
+.landing.is-started .landing__sound {
+  animation: landingFade 1s ease 2.5s forwards;
+}
+.landing__sound:hover { border-color: rgba(26,21,14,0.6); }
+.landing__sound svg {
+  width: 15px; height: 15px;
+  fill: none; stroke: #1A150E;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.landing__sound .ico-off { display: none; }
+.landing__sound.is-muted .ico-on  { display: none; }
+.landing__sound.is-muted .ico-off { display: block; }
+
+@keyframes landingFade { to { opacity: 1; } }
+
+/* Skipped / returning visitors: land in the fully-settled state instantly,
+   no clip-path wipe, no stagger, no wait. */
+.landing.is-skipped .landing__logo   { clip-path: inset(0 0 0 0) !important; animation: none !important; }
+.landing.is-skipped .landing__bristle{ opacity: 0 !important; animation: none !important; }
+.landing.is-skipped .chooser__item   { opacity: 1 !important; transform: none !important; animation: none !important; }
+.landing.is-skipped .landing__scroll,
+.landing.is-skipped .landing__sound  { opacity: 1 !important; animation: none !important; }
+
+/* ============================================
+   Hero — full-bleed, type-led, enormous air.
+   ============================================ */
+.hero {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 180px var(--gutter) 110px;
+  background: transparent;
+}
+.hero__logo { width: min(44vw, 150px); margin: 0 auto 52px; }
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  max-width: 16ch;
+  margin: 0 auto;
+  font-weight: 300;
+}
+.hero p.hero__lede {
+  max-width: 46ch;
+  margin: 34px auto 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+.hero .btn, .hero .link-rule { margin-top: 46px; }
+
+.hero__scroll {
+  margin-top: 70px;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.hero__scroll::after {
+  content: '';
+  width: 1px; height: 46px;
+  background: var(--ink);
+  opacity: 0.35;
+}
+
+/* ---------- Editorial index (replaces the card grid) ---------- */
+.paths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 900px) { .paths { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .paths { grid-template-columns: 1fr; } }
+
+.path-card {
+  padding: 78px 34px;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  transition: background 0.5s ease;
+}
+.path-card:last-child { border-right: none; }
+.path-card:hover { background: rgba(26,21,14,0.045); }
+.path-card__icon { display: none; }
+.path-card h3 { font-size: 1.6rem; font-weight: 300; }
+.path-card span { font-size: 0.62rem; color: var(--ink-faint); }
+
+/* ---------- Section headers ---------- */
+.section-head { text-align: center; max-width: 52ch; margin: 0 auto 90px; }
+.section-head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); margin-top: 18px; }
+.section-head p { margin-top: 24px; color: var(--ink-soft); }
+
+/* ---------- Split ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 52px; } }
+.split h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.split p { color: var(--ink-soft); }
+
+/* ---------- Image frames ---------- */
+.media-frame {
+  aspect-ratio: 3 / 4;
+  background: rgba(26,21,14,0.06);
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+}
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(.2,.7,.3,1);
+}
+.media-frame:hover img { transform: scale(1.05); }
+.media-frame figcaption {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+
+/* ---------- Services: a typeset list, not a table ---------- */
+.service-list { border-top: 1px solid var(--rule); max-width: 1040px; }
+.service-row {
+  display: grid;
+  /* The price used to sit on the far right edge of a 1440px row, stranded
+     a long way from the text it belongs to. Capping the width keeps the
+     three columns reading as one line. */
+  grid-template-columns: 1fr 1.9fr minmax(110px, max-content);
+  gap: 36px;
+  align-items: baseline;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--rule);
+  max-width: 1040px;
+}
+@media (max-width: 800px) { .service-row { grid-template-columns: 1fr; gap: 10px; } }
+.service-row h3 { font-size: 1.5rem; font-weight: 300; }
+.service-row p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; }
+.service-row .price {
+  /* Was 0.66rem in the faintest colour on the page - effectively unreadable
+     for the one thing a client is looking for. */
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.service-group-title {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  margin: 96px 0 12px;
+}
+.service-group-title:first-child { margin-top: 0; }
+
+/* ---------- Testimonials ---------- */
+.testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+@media (max-width: 900px) { .testimonials { grid-template-columns: 1fr; } }
+.testimonial {
+  background: rgba(255,250,242,0.34);
+  padding: 62px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.testimonial:last-child { border-right: none; }
+.testimonial__stars { color: var(--ink); letter-spacing: 5px; font-size: 0.7rem; }
+.testimonial p.quote {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+.testimonial__name { font-size: 0.62rem; color: var(--ink-faint); }
+
+/* ---------- Gallery: edge to edge, no gaps ---------- */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+@media (max-width: 720px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+.gallery-grid .media-frame { aspect-ratio: 1 / 1; border-right: 1px solid rgba(221,204,184,0.9); border-bottom: 1px solid rgba(221,204,184,0.9); }
+
+/* ---------- CTA ---------- */
+.cta-band {
+  text-align: center;
+  padding: 150px var(--gutter);
+  background: rgba(26,21,14,0.045);
+}
+.cta-band h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); margin-top: 18px; }
+.cta-band p { color: var(--ink-soft); max-width: 46ch; margin: 24px auto 46px; }
+
+/* ---------- Footer ---------- */
+.footer { padding: 100px var(--gutter) 44px; background: transparent; border-top: 1px solid var(--rule); }
+.footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 56px; margin-bottom: 76px; }
+@media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr; gap: 40px; } }
+.footer h4 { font-size: 0.62rem; color: var(--ink-faint); margin-bottom: 24px; }
+.footer p, .footer a { font-size: 0.86rem; color: var(--ink-soft); }
+.footer a:hover { color: var(--ink); }
+.footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.footer__bottom {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+  padding-top: 30px;
+  border-top: 1px solid var(--rule);
+}
+
+.center { text-align: center; }
+.mt-0 { margin-top: 0; }
+
+/* ============================================
+   Editorial weight — added to break the flatness
+   ============================================ */
+
+/* Full-bleed banner: a wide art plate with type laid over it */
+.banner {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ink);
+}
+.banner img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.banner__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 60px var(--gutter);
+  color: #F2EDE5;
+  max-width: 20ch;
+}
+.banner__inner h2 {
+  color: #F2EDE5;
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  font-weight: 300;
+}
+.banner__inner .eyebrow { color: rgba(255,255,255,0.65); }
+.banner__inner .link-rule { color: #F2EDE5; border-bottom-color: #F2EDE5; margin-top: 40px; }
+
+/* Oversized pull statement */
+.statement {
+  padding: 170px var(--gutter);
+  text-align: center;
+  background: transparent;
+}
+.statement p {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.4vw, 3.4rem);
+  line-height: 1.28;
+  font-weight: 300;
+  max-width: 22ch;
+  margin: 0 auto;
+  color: var(--ink);
+}
+.statement cite {
+  display: block;
+  margin-top: 46px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--ink-faint);
+}
+
+/* Marquee of specialisms */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 26px 0;
+  background: rgba(26,21,14,0.04);
+}
+.marquee__track {
+  display: flex;
+  gap: 60px;
+  white-space: nowrap;
+  width: max-content;
+  animation: slide 42s linear infinite;
+}
+.marquee span {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--ink);
+}
+.marquee span::after { content: ' ·'; color: var(--gold); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+/* Asymmetric feature row — image bleeds wider than the text */
+.feature {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.feature--flip { grid-template-columns: 1fr 1.35fr; }
+.feature--flip .feature__media { order: 2; }
+@media (max-width: 900px) {
+  .feature, .feature--flip { grid-template-columns: 1fr; gap: 46px; }
+  .feature--flip .feature__media { order: 0; }
+}
+.feature .media-frame { aspect-ratio: 4 / 3; }
+.feature h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+.feature p { color: var(--ink-soft); margin-top: 24px; }
+.feature .link-rule { margin-top: 34px; }
+
+/* Numbered editorial index */
+.path-card { position: relative; }
+.path-card::before {
+  content: attr(data-index);
+  position: absolute;
+  top: 22px; left: 24px;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+
+/* ============================================
+   Landing — the logo at full size on its own paper,
+   with an icon chooser beneath it.
+   ============================================ */
+.landing {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4vh;
+  padding: 15vh var(--gutter) 8vh;
+  background: transparent;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Icon chooser — hidden until the reveal has landed, then cascades in one by one */
+.chooser {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(26px, 5vw, 68px);
+}
+.chooser__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #1A150E;
+  padding: 6px;
+}
+.js .chooser__item { opacity: 0; transform: translateY(16px); }
+.landing.is-started .chooser__item {
+  animation: chooserItemIn 0.9s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.landing.is-started .chooser__item:nth-child(1) { animation-delay: 2.55s; }
+.landing.is-started .chooser__item:nth-child(2) { animation-delay: 2.68s; }
+.landing.is-started .chooser__item:nth-child(3) { animation-delay: 2.81s; }
+.landing.is-started .chooser__item:nth-child(4) { animation-delay: 2.94s; }
+.landing.is-started .chooser__item:nth-child(5) { animation-delay: 3.07s; }
+.landing.is-started .chooser__item:nth-child(6) { animation-delay: 3.20s; }
+@keyframes chooserItemIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chooser__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #1A150E;
+  padding: 6px;
+}
+.chooser__icon {
+  width: 54px; height: 54px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(26,21,14,0.28);
+  border-radius: 50%;
+  transition: background 0.45s ease, border-color 0.45s ease, transform 0.45s ease;
+}
+.chooser__icon svg {
+  width: 24px; height: 24px;
+  fill: none;
+  stroke: #1A150E;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.45s ease;
+}
+.chooser__item:hover .chooser__icon {
+  background: #1A150E;
+  border-color: #1A150E;
+  transform: translateY(-4px);
+}
+.chooser__item:hover .chooser__icon svg { stroke: #E8DFD1; }
+
+.chooser__label {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: #1A150E;
+}
+
+.landing__scroll {
+  margin-top: 2vh;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: rgba(26,21,14,0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.js .landing__scroll { opacity: 0; }
+.landing.is-started .landing__scroll {
+  animation: landingFade 1s ease 3.5s forwards;
+}
+.landing__scroll::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: rgba(26,21,14,0.4);
+}
+
+@media (max-width: 620px) {
+  .landing { gap: 3vh; padding-top: 13vh; }
+  .landing__logo { width: 86vw; }
+  .chooser { gap: 22px; }
+  .chooser__icon { width: 46px; height: 46px; }
+  .chooser__icon svg { width: 20px; height: 20px; }
+  .chooser__label { font-size: 0.56rem; letter-spacing: 0.18em; }
+}
+
+/* Loyalty chooser icon — gently distinguished from the rest */
+.chooser__item--accent .chooser__icon {
+  border-color: rgba(26,21,14,0.5);
+  background: rgba(26,21,14,0.05);
+}
+.chooser__item--accent:hover .chooser__icon {
+  background: #1A150E;
+  border-color: #1A150E;
+}
+
+
+/* Landing H1 — real heading for search, sized as a quiet caption */
+.landing__title {
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 1.5vw, 0.72rem);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(26,21,14,0.62);
+  margin: -1vh 0 0;
+  max-width: 34ch;
+  line-height: 2;
+  animation: chooserIn 1s ease 0.6s both;
+}
