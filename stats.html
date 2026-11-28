@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visitors | The Hair Lounge by Nickita</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:      #DDCCB8;
+    --card:       #E8DCCB;
+    --ink:        #1A150E;
+    --ink-soft:   #574C3D;
+    --ink-faint:  #5F5140;
+    --rule:       rgba(26,21,14,0.16);
+    --bar:        #8A5A14;  /* deepened brand gold - passes contrast on paper */
+    --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font-body); font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 56px 16px 80px; }
+  @media (min-width: 700px) { .wrap { padding: 72px 32px 90px; } }
+
+  .eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(2rem, 5vw, 3rem); margin: 14px 0 6px; line-height: 1.1;
+  }
+  .sub { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 40px; }
+
+  /* ---- headline numbers: a stat tile beats a chart for a single value ---- */
+  .tiles {
+    display: grid; gap: 14px; margin-bottom: 52px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 760px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+  .tile {
+    background: var(--card); border: 1px solid var(--rule);
+    border-radius: 3px; padding: 20px 18px 18px;
+  }
+  .tile__label {
+    font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 10px;
+  }
+  .tile__value {
+    font-family: var(--font-display); font-size: 2.5rem; line-height: 1;
+    margin: 0; font-variant-numeric: tabular-nums;
+  }
+  .tile__note { font-size: 0.74rem; color: var(--ink-soft); margin: 8px 0 0; }
+
+  h2 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: 1.5rem; margin: 0 0 4px;
+  }
+  .section { margin-bottom: 54px; }
+  .section__note { font-size: 0.78rem; color: var(--ink-soft); margin: 0 0 24px; }
+
+  /* ---- daily bars: one series, so no legend; title names it ---- */
+  .chart { display: flex; align-items: flex-end; gap: 2px; height: 190px; }
+  .col {
+    flex: 1 1 0; display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: stretch;
+    height: 100%; position: relative; cursor: default;
+  }
+  .col__bar {
+    background: var(--bar);
+    border-radius: 4px 4px 0 0;   /* rounded data-end, square on the baseline */
+    min-height: 2px; transition: opacity .12s;
+  }
+  .col__bar.is-zero { background: var(--rule); min-height: 2px; border-radius: 0; }
+  .col:hover .col__bar { opacity: 0.72; }
+  .col__tip {
+    position: absolute; bottom: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%); background: var(--ink); color: var(--paper);
+    padding: 7px 10px; border-radius: 3px; font-size: 0.72rem; line-height: 1.35;
+    white-space: nowrap; pointer-events: none; z-index: 5;
+    /* display:none rather than opacity:0 - an absolutely positioned tooltip
+       still widens the page while merely transparent, which gave the phone
+       layout a horizontal scroll. */
+    display: none;
+  }
+  .col:hover .col__tip, .col:focus-within .col__tip { display: block; }
+  /* The outermost columns would push their tooltip off-screen, so anchor
+     those to the chart edge instead of centring them on the bar. */
+  .col:nth-child(-n+2) .col__tip { left: 0; transform: none; }
+  .col:nth-last-child(-n+2) .col__tip { left: auto; right: 0; transform: none; }
+  .axis {
+    display: flex; gap: 2px; margin-top: 10px;
+    border-top: 1px solid var(--rule); padding-top: 8px;
+  }
+  .axis span {
+    flex: 1 1 0; text-align: center; font-size: 0.6rem;
+    color: var(--ink-faint); overflow: hidden; white-space: nowrap;
+  }
+
+  /* ---- top pages: ranked identity reads better as a table than a chart ---- */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; font-weight: 400; font-size: 0.66rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule); padding: 0 0 10px;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td { padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 0.92rem; }
+  .meter {
+    height: 7px; background: var(--bar); border-radius: 0 4px 4px 0;
+    min-width: 3px; display: block;
+  }
+  td.meter-cell { width: 42%; padding-right: 20px; }
+
+  .foot {
+    border-top: 1px solid var(--rule); padding-top: 24px;
+    font-size: 0.76rem; color: var(--ink-soft); line-height: 1.7;
+  }
+  .foot a { color: var(--ink); }
+  .state { color: var(--ink-soft); font-size: 0.9rem; padding: 10px 0; }
+  .toggle {
+    background: none; border: none; border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft); font-family: var(--font-body); font-size: 0.74rem;
+    padding: 2px 0; cursor: pointer; margin-top: 18px;
+  }
+  .toggle:hover { color: var(--ink); }
+  .datatable { margin-top: 18px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Private &middot; not linked from your website</p>
+  <h1>Website visitors</h1>
+  <p class="sub">How many people are looking at thehairloungebynickita.net.</p>
+
+  <div id="state" class="state">Loading&hellip;</div>
+
+  <div id="content" hidden>
+
+    <div class="tiles">
+      <div class="tile">
+        <p class="tile__label">Today</p>
+        <p class="tile__value" id="t-today">&ndash;</p>
+        <p class="tile__note" id="t-today-views"></p>
+      </div>
+      <div class="tile">
+        <p class="tile__label">Last 7 days</p>
+        <p class="tile__value" id="t-week">&ndash;</p>
+        <p class="tile__note" id="t-week-views"></p>
+      </div>
+      <div class="tile">
+        <p class="tile__label">Last 30 days</p>
+        <p class="tile__value" id="t-month">&ndash;</p>
+        <p class="tile__note" id="t-month-views"></p>
+      </div>
+      <div class="tile">
+        <p class="tile__label">All time</p>
+        <p class="tile__value" id="t-all">&ndash;</p>
+        <p class="tile__note" id="t-all-views"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Visitors per day</h2>
+      <p class="section__note">The last 14 days. Hover or tap a bar for the exact number.</p>
+      <div class="chart" id="chart"></div>
+      <div class="axis" id="axis"></div>
+      <button class="toggle" id="tableToggle" aria-expanded="false">Show as a list</button>
+      <div class="datatable" id="datatable" hidden></div>
+    </div>
+
+    <div class="section">
+      <h2>Most-viewed pages</h2>
+      <p class="section__note">Last 30 days.</p>
+      <table>
+        <thead>
+          <tr><th>Page</th><th></th><th class="num">Views</th></tr>
+        </thead>
+        <tbody id="pages"></tbody>
+      </table>
+    </div>
+
+    <p class="foot">
+      A <strong>visitor</strong> is one person on one day, however many pages they open.
+      A <strong>view</strong> is each page opened. Someone returning tomorrow counts again.<br>
+      Visits from this page itself are never counted.<br>
+      <span id="updated"></span>
+      &middot; <a href="index.html">Back to the website</a>
+    </p>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = "https://us-central1-thl-3cdd0.cloudfunctions.net/siteStats";
+
+  var PAGE_NAMES = {
+    home: "Home", about: "About", services: "Services", gallery: "Photos",
+    testimonials: "Testimonials", book: "Book Now", "sound-preview": "Sound preview"
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function nice(n) { return (n || 0).toLocaleString(); }
+
+  // Local date key, matching the function's America/New_York day boundary.
+  function dayKey(offset) {
+    var d = new Date();
+    d.setDate(d.getDate() - (offset || 0));
+    return d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  }
+
+  function lastNKeys(n) {
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) out.push(dayKey(i));
+    return out;
+  }
+
+  function render(days) {
+    var byDate = {};
+    days.forEach(function (d) { byDate[d.date] = d; });
+
+    function sum(keys, field) {
+      return keys.reduce(function (acc, k) {
+        return acc + ((byDate[k] && byDate[k][field]) || 0);
+      }, 0);
+    }
+
+    // ---- headline tiles ----
+    var today = [dayKey(0)], week = lastNKeys(7), month = lastNKeys(30);
+    el("t-today").textContent = nice(sum(today, "visitors"));
+    el("t-today-views").textContent = nice(sum(today, "views")) + " page views";
+    el("t-week").textContent = nice(sum(week, "visitors"));
+    el("t-week-views").textContent = nice(sum(week, "views")) + " page views";
+    el("t-month").textContent = nice(sum(month, "visitors"));
+    el("t-month-views").textContent = nice(sum(month, "views")) + " page views";
+
+    var allV = 0, allW = 0;
+    days.forEach(function (d) { allV += d.visitors || 0; allW += d.views || 0; });
+    el("t-all").textContent = nice(allV);
+    el("t-all-views").textContent = nice(allW) + " page views";
+
+    // ---- daily bars ----
+    var keys = lastNKeys(14);
+    var vals = keys.map(function (k) { return (byDate[k] && byDate[k].visitors) || 0; });
+    var max = Math.max.apply(null, vals.concat([1]));
+
+    var chart = el("chart"), axis = el("axis");
+    chart.innerHTML = ""; axis.innerHTML = "";
+
+    keys.forEach(function (k, i) {
+      var v = vals[i];
+      var parts = k.split("-");
+      var dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      // Composed explicitly rather than via a locale pattern, so the order
+      // never flips to "28 Sat" on a browser set to another region.
+      var dayNum = dt.getDate();
+      var label = dt.toLocaleDateString("en-US", { weekday: "short" }) + " " +
+                  dayNum + " " + dt.toLocaleDateString("en-US", { month: "short" });
+
+      var col = document.createElement("div");
+      col.className = "col";
+      col.tabIndex = 0;
+
+      var bar = document.createElement("div");
+      bar.className = "col__bar" + (v === 0 ? " is-zero" : "");
+      bar.style.height = v === 0 ? "2px" : Math.max(4, (v / max) * 100) + "%";
+
+      var tip = document.createElement("div");
+      tip.className = "col__tip";
+      tip.textContent = label + ": " + v + (v === 1 ? " visitor" : " visitors");
+
+      col.appendChild(tip);
+      col.appendChild(bar);
+      chart.appendChild(col);
+
+      var a = document.createElement("span");
+      // Only every other label, so they never collide on a phone. The day
+      // number alone - weekday names repeat twice across 14 days.
+      a.textContent = (i % 2 === 0) ? String(dayNum) : "";
+      axis.appendChild(a);
+    });
+
+    // ---- the same numbers as text, for anyone who prefers a list ----
+    var rows = keys.map(function (k, i) {
+      var parts = k.split("-");
+      var d2 = new Date(parts[0], parts[1] - 1, parts[2]);
+      var label = d2.toLocaleDateString("en-US", { weekday: "long" }) + " " +
+                  d2.getDate() + " " + d2.toLocaleDateString("en-US", { month: "long" });
+      return "<tr><td>" + label + "</td><td class='num'>" + vals[i] + "</td></tr>";
+    }).join("");
+    el("datatable").innerHTML =
+      "<table><thead><tr><th>Day</th><th class='num'>Visitors</th></tr></thead><tbody>" +
+      rows + "</tbody></table>";
+
+    // ---- most-viewed pages ----
+    var totals = {};
+    month.forEach(function (k) {
+      var d = byDate[k];
+      if (!d || !d.pages) return;
+      Object.keys(d.pages).forEach(function (p) {
+        totals[p] = (totals[p] || 0) + d.pages[p];
+      });
+    });
+    var ranked = Object.keys(totals)
+      .map(function (p) { return { page: p, n: totals[p] }; })
+      .sort(function (a, b) { return b.n - a.n; })
+      .slice(0, 10);
+
+    var top = ranked.length ? ranked[0].n : 1;
+    el("pages").innerHTML = ranked.length
+      ? ranked.map(function (r) {
+          return "<tr><td>" + (PAGE_NAMES[r.page] || r.page) +
+            "</td><td class='meter-cell'><span class='meter' style='width:" +
+            Math.max(3, (r.n / top) * 100) + "%'></span></td><td class='num'>" +
+            nice(r.n) + "</td></tr>";
+        }).join("")
+      : "<tr><td colspan='3' style='color:var(--ink-soft)'>No page views recorded yet.</td></tr>";
+
+    el("updated").textContent = "Updated " + new Date().toLocaleTimeString(undefined,
+      { hour: "numeric", minute: "2-digit" });
+
+    el("state").hidden = true;
+    el("content").hidden = false;
+  }
+
+  el("tableToggle").addEventListener("click", function () {
+    var dt = el("datatable"), open = !dt.hidden;
+    dt.hidden = open;
+    this.setAttribute("aria-expanded", String(!open));
+    this.textContent = open ? "Show as a list" : "Hide the list";
+  });
+
+  fetch(ENDPOINT, { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (d) { render(d.days || []); })
+    .catch(function (e) {
+      el("state").textContent =
+        "Couldn't load the numbers just now. Refresh in a moment — " +
+        "if it keeps happening the counter may not be deployed yet.";
+      console.error(e);
+    });
+})();
+</script>
+</body>
+</html>

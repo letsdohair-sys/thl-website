@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /sound-preview.html
+Disallow: /stats.html
 
 Sitemap: https://www.thehairloungebynickita.net/sitemap.xml
