@@ -144,18 +144,28 @@ a:focus-visible, button:focus-visible {
 .nav__logo {
   font-family: var(--font-display);
   font-size: 1.15rem;
-  letter-spacing: 0.32em;
+  letter-spacing: clamp(0.18em, 0.9vw, 0.32em);
   text-transform: uppercase;
   color: var(--ink);
+  white-space: nowrap;
 }
 .nav__logo strong { font-weight: 300; }
 
 .nav__links {
   display: flex;
-  gap: 44px;
+  gap: clamp(20px, 2.9vw, 44px);
   list-style: none;
   margin: 0; padding: 0;
   font-size: 0.80rem;
+}
+.nav__links a { white-space: nowrap; }
+
+/* Between the phone menu (900px) and a roomy desktop, the bar is tight:
+   trim the nav a touch so the logo and links never meet. Still well above
+   the 0.66rem these were before. */
+@media (max-width: 1180px) {
+  .nav__links { font-size: 0.74rem; }
+  .nav__logo  { font-size: 1.02rem; }
 }
 .nav__links a { position: relative; padding-bottom: 3px; color: var(--ink); }
 .nav__links a::after {
