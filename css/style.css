@@ -275,8 +275,11 @@ a:focus-visible, button:focus-visible {
 
 /* Sound toggle */
 .landing__sound {
-  position: absolute;
-  bottom: 42px; left: var(--gutter);
+  /* Fixed, not absolute: the landing section is taller than the viewport, so
+     anchoring to its bottom put this control below the fold on every screen
+     tested except the largest phone. */
+  position: fixed;
+  bottom: 22px; left: 22px;
   z-index: 6;
   width: 34px; height: 34px;
   display: flex; align-items: center; justify-content: center;
@@ -286,6 +289,34 @@ a:focus-visible, button:focus-visible {
   cursor: pointer;
   transition: border-color 0.4s ease, background 0.4s ease;
 }
+.landing__soundhint {
+  position: fixed;
+  bottom: 30px;
+  left: 68px;
+  z-index: 6;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.js .landing__soundhint { opacity: 0; }
+.landing.is-started .landing__soundhint {
+  animation: landingFade 1s ease 2.5s forwards, soundHintPulse 2.6s ease-in-out 3.5s infinite;
+}
+@keyframes soundHintPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+/* Once sound has actually played, the invitation has done its job. */
+.landing.has-sounded .landing__soundhint {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+@media (max-width: 600px) {
+  .landing__soundhint { font-size: 0.66rem; letter-spacing: 0.14em; }
+}
+
 .js .landing__sound { opacity: 0; }
 .landing.is-started .landing__sound {
   animation: landingFade 1s ease 2.5s forwards;
@@ -771,4 +802,32 @@ a:focus-visible, button:focus-visible {
   max-width: 34ch;
   line-height: 2;
   animation: chooserIn 1s ease 0.6s both;
+}
+
+
+/* The sound control belongs to the landing. Once the visitor scrolls into the
+   page proper it stops being relevant, so it fades out rather than floating
+   over the content. */
+/* Once the intro reveal has finished, hold the control visible with a plain
+   opacity rather than the keyframe. Otherwise scrolling back to the top
+   restarts the animation and the visitor waits 2.5s for it to reappear. */
+.landing.sound-ready .landing__sound {
+  animation: none;
+  opacity: 1;
+}
+.landing.sound-ready .landing__soundhint {
+  animation: soundHintPulse 2.6s ease-in-out infinite;
+  opacity: 1;
+}
+.landing.sound-ready.has-sounded .landing__soundhint {
+  animation: none;
+  opacity: 0;
+}
+
+.landing.is-past .landing__sound,
+.landing.is-past .landing__soundhint {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+  transition: opacity 0.4s ease;
 }

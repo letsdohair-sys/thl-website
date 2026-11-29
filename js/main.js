@@ -41,7 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         el.currentTime = 0;
         el.volume = vol;
-        el.play().then(() => { hasPlayed = true; })
+        el.play().then(() => {
+                   hasPlayed = true;
+                   landing.classList.add('has-sounded');   // retire the "tap for sound" cue
+                 })
                  .catch(() => {});   // blocked before any gesture — expected, not an error
       } catch (err) {}
     }
@@ -50,6 +53,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // so arm the chime to fire on their very first tap or click anywhere -
     // Enter, Skip, the page itself. Runs at most once, and never if they
     // have deliberately muted.
+    // The intro reveal finishes at ~3.5s; from then on hold the control
+    // visible with a plain opacity so it can be toggled instantly.
+    setTimeout(() => landing.classList.add('sound-ready'), 3600);
+
+    // Hide the sound control once the landing has been scrolled past.
+    function watchScroll() {
+      const onScroll = () => {
+        const past = window.scrollY > landing.offsetHeight - 160;
+        landing.classList.toggle('is-past', past);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+    watchScroll();
+
     function armFirstGesture() {
       const fire = () => {
         if (!muted && !hasPlayed) play(sig, 0.75);
@@ -73,6 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // nothing because the browser blocked autoplay taps the speaker
         // hoping for sound and silences it instead, for good.
         muted = hasPlayed ? !muted : false;
+        landing.classList.add('has-sounded');   // they have found the control; stop nudging
         localStorage.setItem('thl-muted', muted ? '1' : '0');
         paintSound();
         if (!muted) play(sig, 0.75);
