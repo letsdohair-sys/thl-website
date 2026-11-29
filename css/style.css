@@ -11,7 +11,7 @@
   --ink-faint:    #5F5140;
   --rule:         rgba(26,21,14,0.16);
   --rule-strong:  #111111;
-  --gold:         #A98040;
+  --gold:         #8A5A14;
 
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
   --font-body:    'Jost', 'Helvetica Neue', Arial, sans-serif;
@@ -41,9 +41,9 @@ body {
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-body);
-  font-weight: 300;
-  font-size: 15px;
-  line-height: 1.75;
+  font-weight: 400;
+  font-size: 16.5px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -74,7 +74,7 @@ h1, h2, h3, h4 {
   font-weight: 400;
 }
 
-.eyebrow { font-size: 0.66rem; color: var(--ink-faint); }
+.eyebrow { font-size: 0.80rem; color: var(--ink-faint); }
 .script { font-style: italic; }
 
 a:focus-visible, button:focus-visible {
@@ -106,7 +106,7 @@ a:focus-visible, button:focus-visible {
   border: 1px solid var(--ink);
   color: var(--ink);
   background: transparent;
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   cursor: pointer;
   transition: background 0.4s ease, color 0.4s ease;
 }
@@ -118,7 +118,7 @@ a:focus-visible, button:focus-visible {
 /* Text link with a rule under it — Chanel's quietest call to action */
 .link-rule {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.24em;
   border-bottom: 1px solid var(--ink);
@@ -155,7 +155,7 @@ a:focus-visible, button:focus-visible {
   gap: 44px;
   list-style: none;
   margin: 0; padding: 0;
-  font-size: 0.66rem;
+  font-size: 0.80rem;
 }
 .nav__links a { position: relative; padding-bottom: 3px; color: var(--ink); }
 .nav__links a::after {
@@ -252,10 +252,10 @@ a:focus-visible, button:focus-visible {
   bottom: 42px; right: var(--gutter);
   z-index: 6;
   font-family: var(--font-body);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(26,21,14,0.4);
+  color: var(--ink-faint);
   border: none;
   background: none;
   cursor: pointer;
@@ -330,7 +330,7 @@ a:focus-visible, button:focus-visible {
 
 .hero__scroll {
   margin-top: 70px;
-  font-size: 0.62rem;
+  font-size: 0.76rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -371,7 +371,7 @@ a:focus-visible, button:focus-visible {
 .path-card:hover { background: rgba(26,21,14,0.045); }
 .path-card__icon { display: none; }
 .path-card h3 { font-size: 1.6rem; font-weight: 300; }
-.path-card span { font-size: 0.62rem; color: var(--ink-faint); }
+.path-card span { font-size: 0.76rem; color: var(--ink-faint); }
 
 /* ---------- Section headers ---------- */
 .section-head { text-align: center; max-width: 52ch; margin: 0 auto 90px; }
@@ -404,7 +404,7 @@ a:focus-visible, button:focus-visible {
   left: 20px;
   bottom: 18px;
   font-family: var(--font-body);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.24em;
   color: var(--paper);
@@ -440,7 +440,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .service-group-title {
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   color: var(--ink-soft);
   margin: 96px 0 12px;
 }
@@ -459,7 +459,7 @@ a:focus-visible, button:focus-visible {
   border-bottom: 1px solid var(--rule);
 }
 .testimonial:last-child { border-right: none; }
-.testimonial__stars { color: var(--ink); letter-spacing: 5px; font-size: 0.7rem; }
+.testimonial__stars { color: var(--ink); letter-spacing: 5px; font-size: 0.84rem; }
 .testimonial p.quote {
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -468,7 +468,7 @@ a:focus-visible, button:focus-visible {
   color: var(--ink);
   margin: 0;
 }
-.testimonial__name { font-size: 0.62rem; color: var(--ink-faint); }
+.testimonial__name { font-size: 0.76rem; color: var(--ink-faint); }
 
 /* ---------- Gallery: edge to edge, no gaps ---------- */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
@@ -488,13 +488,13 @@ a:focus-visible, button:focus-visible {
 .footer { padding: 100px var(--gutter) 44px; background: transparent; border-top: 1px solid var(--rule); }
 .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 56px; margin-bottom: 76px; }
 @media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr; gap: 40px; } }
-.footer h4 { font-size: 0.62rem; color: var(--ink-faint); margin-bottom: 24px; }
+.footer h4 { font-size: 0.76rem; color: var(--ink-faint); margin-bottom: 24px; }
 .footer p, .footer a { font-size: 0.86rem; color: var(--ink-soft); }
 .footer a:hover { color: var(--ink); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .footer__bottom {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
-  font-size: 0.62rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--ink-faint);
@@ -561,7 +561,7 @@ a:focus-visible, button:focus-visible {
   margin-top: 46px;
   font-family: var(--font-body);
   font-style: normal;
-  font-size: 0.62rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.28em;
   color: var(--ink-faint);
@@ -617,7 +617,7 @@ a:focus-visible, button:focus-visible {
   position: absolute;
   top: 22px; left: 24px;
   font-family: var(--font-body);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--ink-faint);
 }
@@ -706,7 +706,7 @@ a:focus-visible, button:focus-visible {
 
 .chooser__label {
   font-family: var(--font-body);
-  font-size: 0.62rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.24em;
   color: #1A150E;
@@ -715,10 +715,10 @@ a:focus-visible, button:focus-visible {
 .landing__scroll {
   margin-top: 2vh;
   font-family: var(--font-body);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  color: rgba(26,21,14,0.55);
+  color: var(--ink-soft);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -740,7 +740,7 @@ a:focus-visible, button:focus-visible {
   .chooser { gap: 22px; }
   .chooser__icon { width: 46px; height: 46px; }
   .chooser__icon svg { width: 20px; height: 20px; }
-  .chooser__label { font-size: 0.56rem; letter-spacing: 0.18em; }
+  .chooser__label { font-size: 0.72rem; letter-spacing: 0.18em; }
 }
 
 /* Loyalty chooser icon — gently distinguished from the rest */
@@ -752,11 +752,11 @@ a:focus-visible, button:focus-visible {
 /* Landing H1 — real heading for search, sized as a quiet caption */
 .landing__title {
   font-family: var(--font-body);
-  font-size: clamp(0.6rem, 1.5vw, 0.72rem);
-  font-weight: 300;
-  letter-spacing: 0.3em;
+  font-size: clamp(0.8rem, 2vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(26,21,14,0.62);
+  color: var(--ink-soft);
   margin: -1vh 0 0;
   max-width: 34ch;
   line-height: 2;
