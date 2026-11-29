@@ -261,32 +261,8 @@ a:focus-visible, button:focus-visible {
 
 /* Sound toggle */
 
-.landing__soundhint {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 6;
-  margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  white-space: nowrap;
-  pointer-events: none;
-}
-.js .landing__soundhint { opacity: 0; }
-.landing.is-started .landing__soundhint {
-  animation: landingFade 1s ease 2.5s forwards, soundHintPulse 2.6s ease-in-out 3.5s infinite;
-}
-@keyframes soundHintPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
 /* Once sound has actually played, the invitation has done its job. */
-.landing.has-sounded .landing__soundhint {
-  animation: none;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
 @media (max-width: 600px) {
-  .landing__soundhint { font-size: 0.66rem; letter-spacing: 0.14em; }
 }
 
 
@@ -300,8 +276,7 @@ a:focus-visible, button:focus-visible {
 .landing.is-skipped .landing__logo   { clip-path: inset(0 0 0 0) !important; animation: none !important; }
 .landing.is-skipped .landing__bristle{ opacity: 0 !important; animation: none !important; }
 .landing.is-skipped .chooser__item   { opacity: 1 !important; transform: none !important; animation: none !important; }
-.landing.is-skipped .landing__scroll,
-.landing.is-skipped .landing__soundhint { opacity: 1 !important; animation: none !important; }
+.landing.is-skipped .landing__scroll { opacity: 1 !important; animation: none !important; }
 
 /* ============================================
    Hero — full-bleed, type-led, enormous air.
@@ -767,25 +742,5 @@ a:focus-visible, button:focus-visible {
 }
 
 
-/* The sound control belongs to the landing. Once the visitor scrolls into the
-   page proper it stops being relevant, so it fades out rather than floating
-   over the content. */
-/* Once the intro reveal has finished, hold the control visible with a plain
-   opacity rather than the keyframe. Otherwise scrolling back to the top
-   restarts the animation and the visitor waits 2.5s for it to reappear. */
 
-.landing.sound-ready .landing__soundhint {
-  animation: soundHintPulse 2.6s ease-in-out infinite;
-  opacity: 1;
-}
-.landing.sound-ready.has-sounded .landing__soundhint {
-  animation: none;
-  opacity: 0;
-}
 
-.landing.is-past .landing__soundhint {
-  opacity: 0;
-  pointer-events: none;
-  animation: none;
-  transition: opacity 0.4s ease;
-}
