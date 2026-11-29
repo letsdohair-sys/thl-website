@@ -661,7 +661,7 @@ a:focus-visible, button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   color: #1A150E;
   padding: 6px;
 }
@@ -683,21 +683,21 @@ a:focus-visible, button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   color: #1A150E;
   padding: 6px;
 }
 /* The sprite itself is never displayed; only its symbols are referenced. */
 .thl-ornaments { position: absolute; width: 0; height: 0; overflow: hidden; }
 .chooser__icon {
-  width: 42px; height: 42px;
+  width: 50px; height: 50px;
   display: flex; align-items: center; justify-content: center;
   transition: transform 0.45s ease;
 }
 /* One colour drives the whole mark: solid shapes fill with it, .ln parts
    stroke with it, so hover only has to change `color`. */
 .chooser__icon svg {
-  width: 34px; height: 34px;   /* a little larger: there is no ring to give them presence */
+  width: 44px; height: 44px;   /* larger than the label beneath: the mark leads, the word confirms */
   color: #8A5A14;
   fill: currentColor;
   stroke: none;
@@ -762,11 +762,11 @@ a:focus-visible, button:focus-visible {
 /* Landing H1 — real heading for search, sized as a quiet caption */
 .landing__title {
   font-family: var(--font-body);
-  font-size: clamp(0.8rem, 2vw, 0.92rem);
+  font-size: clamp(0.88rem, 2.1vw, 1.02rem);
   font-weight: 400;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink);
   margin: -1vh 0 0;
   max-width: 34ch;
   line-height: 2;
