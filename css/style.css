@@ -257,42 +257,14 @@ a:focus-visible, button:focus-visible {
 @keyframes landingBristle { from { left: 0; opacity: 1; } to { left: 100%; opacity: 0; } }
 
 /* Skip: jumps straight to the fully-revealed state, no animation, no sound */
-.landing__skip {
-  position: absolute;
-  bottom: 42px; right: var(--gutter);
-  z-index: 6;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  border: none;
-  background: none;
-  cursor: pointer;
-  transition: color 0.4s ease;
-}
-.landing__skip:hover { color: rgba(26,21,14,0.9); }
+
 
 /* Sound toggle */
-.landing__sound {
-  /* Fixed, not absolute: the landing section is taller than the viewport, so
-     anchoring to its bottom put this control below the fold on every screen
-     tested except the largest phone. */
-  position: fixed;
-  bottom: 22px; left: 22px;
-  z-index: 6;
-  width: 34px; height: 34px;
-  display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(26,21,14,0.25);
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  transition: border-color 0.4s ease, background 0.4s ease;
-}
+
 .landing__soundhint {
   position: fixed;
-  bottom: 30px;
-  left: 68px;
+  bottom: 24px;
+  left: 24px;
   z-index: 6;
   margin: 0;
   font-size: 0.72rem;
@@ -317,19 +289,9 @@ a:focus-visible, button:focus-visible {
   .landing__soundhint { font-size: 0.66rem; letter-spacing: 0.14em; }
 }
 
-.js .landing__sound { opacity: 0; }
-.landing.is-started .landing__sound {
-  animation: landingFade 1s ease 2.5s forwards;
-}
-.landing__sound:hover { border-color: rgba(26,21,14,0.6); }
-.landing__sound svg {
-  width: 15px; height: 15px;
-  fill: none; stroke: #1A150E;
-  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
-}
-.landing__sound .ico-off { display: none; }
-.landing__sound.is-muted .ico-on  { display: none; }
-.landing__sound.is-muted .ico-off { display: block; }
+
+
+
 
 @keyframes landingFade { to { opacity: 1; } }
 
@@ -339,7 +301,7 @@ a:focus-visible, button:focus-visible {
 .landing.is-skipped .landing__bristle{ opacity: 0 !important; animation: none !important; }
 .landing.is-skipped .chooser__item   { opacity: 1 !important; transform: none !important; animation: none !important; }
 .landing.is-skipped .landing__scroll,
-.landing.is-skipped .landing__sound  { opacity: 1 !important; animation: none !important; }
+.landing.is-skipped .landing__soundhint { opacity: 1 !important; animation: none !important; }
 
 /* ============================================
    Hero — full-bleed, type-led, enormous air.
@@ -811,10 +773,7 @@ a:focus-visible, button:focus-visible {
 /* Once the intro reveal has finished, hold the control visible with a plain
    opacity rather than the keyframe. Otherwise scrolling back to the top
    restarts the animation and the visitor waits 2.5s for it to reappear. */
-.landing.sound-ready .landing__sound {
-  animation: none;
-  opacity: 1;
-}
+
 .landing.sound-ready .landing__soundhint {
   animation: soundHintPulse 2.6s ease-in-out infinite;
   opacity: 1;
@@ -824,7 +783,6 @@ a:focus-visible, button:focus-visible {
   opacity: 0;
 }
 
-.landing.is-past .landing__sound,
 .landing.is-past .landing__soundhint {
   opacity: 0;
   pointer-events: none;

@@ -27,12 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const landing = document.querySelector('.landing');
   if (landing) {
     const sig      = document.getElementById('thlSound');
-    const skipBtn  = landing.querySelector('.landing__skip');
-    const soundBtn = landing.querySelector('.landing__sound');
-
-    let muted = localStorage.getItem('thl-muted') === '1';
-    const paintSound = () => soundBtn && soundBtn.classList.toggle('is-muted', muted);
-    paintSound();
+    // Sound is never muted: with no speaker control there would be no way
+    // back, and any previously stored preference would silence that visitor
+    // permanently. The old setting is cleared rather than read.
+    let muted = false;
+    try { localStorage.removeItem('thl-muted'); } catch (e) {}
 
     let hasPlayed = false;
 
@@ -83,21 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
       landing.classList.add('is-started', 'is-skipped');
     };
 
-    if (soundBtn) {
-      soundBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        // If the chime has not actually been heard yet, the first tap means
-        // "I want sound", never "mute it" — otherwise someone who heard
-        // nothing because the browser blocked autoplay taps the speaker
-        // hoping for sound and silences it instead, for good.
-        muted = hasPlayed ? !muted : false;
-        landing.classList.add('has-sounded');   // they have found the control; stop nudging
-        localStorage.setItem('thl-muted', muted ? '1' : '0');
-        paintSound();
-        if (!muted) play(sig, 0.75);
-      });
-    }
-
     const alreadySeen  = sessionStorage.getItem('thl-intro-seen');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -109,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
       landing.classList.add('is-started');   // the visual reveal always plays, regardless of audio
     }
 
-    if (skipBtn) skipBtn.addEventListener('click', skip);
 
     sessionStorage.setItem('thl-intro-seen', '1');
   }
