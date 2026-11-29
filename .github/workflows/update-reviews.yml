@@ -1,0 +1,40 @@
+name: Update Google review count
+
+# Once a day is plenty: roughly 30 calls a month against a 1,000-call free
+# allowance. The manual trigger is there for when a new review lands and you
+# would rather not wait.
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 09:17 UTC daily — off the hour, when runners are busiest
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch the current count and rating
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          THL_PLACE_ID: ${{ secrets.THL_PLACE_ID }}
+        run: node scripts/update-reviews.mjs
+
+      - name: Commit if the number moved
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html testimonials.html
+            git commit -m "Update Google review count (automated)"
+            git push
+          else
+            echo "Nothing changed."
+          fi
