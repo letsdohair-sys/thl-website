@@ -677,28 +677,32 @@ a:focus-visible, button:focus-visible {
   color: #1A150E;
   padding: 6px;
 }
+/* The sprite itself is never displayed; only its symbols are referenced. */
+.thl-ornaments { position: absolute; width: 0; height: 0; overflow: hidden; }
 .chooser__icon {
-  width: 54px; height: 54px;
+  width: 42px; height: 42px;
   display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(26,21,14,0.28);
-  border-radius: 50%;
-  transition: background 0.45s ease, border-color 0.45s ease, transform 0.45s ease;
+  transition: transform 0.45s ease;
 }
+/* One colour drives the whole mark: solid shapes fill with it, .ln parts
+   stroke with it, so hover only has to change `color`. */
 .chooser__icon svg {
-  width: 24px; height: 24px;
+  width: 34px; height: 34px;   /* a little larger: there is no ring to give them presence */
+  color: #8A5A14;
+  fill: currentColor;
+  stroke: none;
+  transition: color 0.45s ease, transform 0.45s ease;
+}
+.chooser__icon svg .ln {
   fill: none;
-  stroke: #1A150E;
+  stroke: currentColor;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.45s ease;
 }
-.chooser__item:hover .chooser__icon {
-  background: #1A150E;
-  border-color: #1A150E;
-  transform: translateY(-4px);
-}
-.chooser__item:hover .chooser__icon svg { stroke: #E8DFD1; }
+.chooser__item:hover .chooser__icon { transform: translateY(-4px); }
+.chooser__item:hover .chooser__icon svg { color: #1A150E; transform: scale(1.1); }
+.chooser__item:focus-visible .chooser__icon svg { color: #1A150E; }
 
 .chooser__label {
   font-family: var(--font-body);
@@ -740,14 +744,9 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Loyalty chooser icon — gently distinguished from the rest */
-.chooser__item--accent .chooser__icon {
-  border-color: rgba(26,21,14,0.5);
-  background: rgba(26,21,14,0.05);
-}
-.chooser__item--accent:hover .chooser__icon {
-  background: #1A150E;
-  border-color: #1A150E;
-}
+/* Loyalty stays in the same gold as the rest - singling it out in dark ink
+   broke the set visually. It is distinguished on hover like every other. */
+.chooser__item--accent .chooser__icon svg { color: #8A5A14; }
 
 
 /* Landing H1 — real heading for search, sized as a quiet caption */

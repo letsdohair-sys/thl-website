@@ -103,6 +103,42 @@
 </header>
 
 <main>
+
+  <!-- Expression set: no face outline, just the features, drawn as SVG so
+       they render identically everywhere and take the brand gold (system
+       emoji cannot be recoloured and differ on every device).
+       Each varies in BOTH eyes and mouth so the six stay tellable apart.
+       Stroke properties are presentation attributes, not classes: CSS in the
+       page does not reach cloned content inside a <use> shadow tree. -->
+  <svg class="thl-ornaments" aria-hidden="true" focusable="false"><defs>
+    <symbol id="face-smile" viewBox="0 0 40 40">
+      <circle cx="13" cy="15" r="2.1"/><circle cx="27" cy="15" r="2.1"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 23.5c2.4 3.4 5.4 5.1 9 5.1s6.6-1.7 9-5.1"/>
+    </symbol>
+    <symbol id="face-wink" viewBox="0 0 40 40">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.4 16.4c2.2-2.9 5-2.9 7.2 0"/>
+      <circle cx="27" cy="15" r="2.1"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 23.5c2.4 3.4 5.4 5.1 9 5.1s6.6-1.7 9-5.1"/>
+    </symbol>
+    <symbol id="face-joy" viewBox="0 0 40 40">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.6 16.6c2.4-3 5.4-3 7.8 0M23.6 16.6c2.4-3 5.4-3 7.8 0"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.5 23c2.8 4.2 6.2 6.3 10.5 6.3s7.7-2.1 10.5-6.3"/>
+    </symbol>
+    <symbol id="face-open" viewBox="0 0 40 40">
+      <circle cx="13" cy="14.5" r="2.1"/><circle cx="27" cy="14.5" r="2.1"/>
+      <path d="M10.5 22.5h19c0 5.5-4.3 8.6-9.5 8.6s-9.5-3.1-9.5-8.6z"/>
+    </symbol>
+    <symbol id="face-star" viewBox="0 0 40 40">
+      <path d="M13 10.4l1.6 3.8 4.1.3-3.1 2.7 1 4-3.6-2.2-3.6 2.2 1-4-3.1-2.7 4.1-.3z"/>
+      <path d="M27 10.4l1.6 3.8 4.1.3-3.1 2.7 1 4-3.6-2.2-3.6 2.2 1-4-3.1-2.7 4.1-.3z"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11.5 24.8c2.4 3.4 5.2 5.1 8.5 5.1s6.1-1.7 8.5-5.1"/>
+    </symbol>
+    <symbol id="face-heart" viewBox="0 0 40 40">
+      <path d="M13 20c-3.1-2.2-4.6-4-4.6-5.8a2.3 2.3 0 0 1 4.6-.9 2.3 2.3 0 0 1 4.6.9c0 1.8-1.5 3.6-4.6 5.8z"/>
+      <path d="M27 20c-3.1-2.2-4.6-4-4.6-5.8a2.3 2.3 0 0 1 4.6-.9 2.3 2.3 0 0 1 4.6.9c0 1.8-1.5 3.6-4.6 5.8z"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11.5 24.5c2.4 3.4 5.2 5.1 8.5 5.1s6.1-1.7 8.5-5.1"/>
+    </symbol>
+  </defs></svg>
   <!-- ===== Landing: one entrance — logo reveals with sound, icons follow, no click needed ===== -->
   <section class="landing" aria-label="The Hair Lounge by Nickita">
 
@@ -115,39 +151,27 @@
 
     <nav class="chooser" aria-label="Choose a section">
       <a class="chooser__item" href="about.html">
-        <span class="chooser__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M7 36c0-7.2 5.8-13 13-13s13 5.8 13 13"/></svg>
-        </span>
+        <span class="chooser__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#face-smile"/></svg></span>
         <span class="chooser__label">About</span>
       </a>
       <a class="chooser__item" href="services.html">
-        <span class="chooser__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><circle cx="11" cy="30" r="5"/><circle cx="29" cy="30" r="5"/><path d="M14.5 27L31 7M25.5 27L9 7"/></svg>
-        </span>
+        <span class="chooser__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#face-wink"/></svg></span>
         <span class="chooser__label">Services</span>
       </a>
       <a class="chooser__item" href="gallery.html">
-        <span class="chooser__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="24"/><circle cx="15" cy="18" r="3"/><path d="M35 28l-9-9-13 13"/></svg>
-        </span>
+        <span class="chooser__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#face-joy"/></svg></span>
         <span class="chooser__label">Photos</span>
       </a>
       <a class="chooser__item" href="testimonials.html">
-        <span class="chooser__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><path d="M6 7h28v20H14l-8 7V7z"/><path d="M14 15h12M14 20h8"/></svg>
-        </span>
+        <span class="chooser__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#face-heart"/></svg></span>
         <span class="chooser__label">Testimonials</span>
       </a>
       <a class="chooser__item" href="book.html">
-        <span class="chooser__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="26"/><path d="M5 17h30M13 5v8M27 5v8"/></svg>
-        </span>
+        <span class="chooser__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#face-open"/></svg></span>
         <span class="chooser__label">Book</span>
       </a>
       <a class="chooser__item chooser__item--accent" href="https://letsdohair-sys.github.io/THL-Loyalty-/" target="_blank" rel="noopener">
-        <span class="chooser__icon" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><path d="M20 33S6 25 6 15.5A7.5 7.5 0 0 1 20 12a7.5 7.5 0 0 1 14 3.5C34 25 20 33 20 33z"/></svg>
-        </span>
+        <span class="chooser__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#face-star"/></svg></span>
         <span class="chooser__label">Loyalty</span>
       </a>
     </nav>
