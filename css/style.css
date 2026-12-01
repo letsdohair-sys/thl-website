@@ -690,6 +690,32 @@ a:focus-visible, button:focus-visible {
   color: #1A150E;
 }
 
+/* Sits between the entrances and the scroll cue, styled to the same family
+   as the cue below it but a touch darker, so it reads as information rather
+   than a second prompt. */
+.landing__hours {
+  margin: 2.4vh 0 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 0 16px;
+}
+.landing__hours a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  transition: border-color 0.4s ease;
+}
+.landing__hours a:hover { border-color: var(--ink); }
+.js .landing__hours { opacity: 0; }
+.landing.is-started .landing__hours { animation: landingFade 1s ease 3.3s forwards; }
+.landing.is-skipped .landing__hours { opacity: 1 !important; animation: none !important; }
+@media (max-width: 600px) {
+  .landing__hours { font-size: 0.72rem; letter-spacing: 0.1em; }
+}
+
 .landing__scroll {
   margin-top: 2vh;
   font-family: var(--font-body);
