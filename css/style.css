@@ -229,7 +229,10 @@ a:focus-visible, button:focus-visible {
 /* ---------- The reveal: full-size logo, brush-wipe + gold sweep ---------- */
 .landing__reveal {
   position: relative;
-  width: min(78vw, 620px);
+  /* The logo is square, so capping its WIDTH by viewport height is what keeps
+     the whole landing on one screen. Sized by width alone it was 620px tall
+     on a laptop, two thirds of the screen before anything else. */
+  width: min(78vw, 620px, 40vh);
 }
 .landing__logo {
   width: 100%;
@@ -611,8 +614,8 @@ a:focus-visible, button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4vh;
-  padding: 15vh var(--gutter) 8vh;
+  gap: 2.4vh;
+  padding: 11vh var(--gutter) 4vh;
   background: transparent;
   text-align: center;
   overflow: hidden;
@@ -739,8 +742,11 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (max-width: 620px) {
-  .landing { gap: 3vh; padding-top: 13vh; }
-  .landing__logo { width: 86vw; }
+  /* On a phone the logo is limited by width, not height, so the viewport-height
+     cap alone does not bring the landing inside the screen. */
+  .landing { gap: 1.6vh; padding: 9vh var(--gutter) 3vh; }
+  .landing__reveal { width: min(66vw, 620px, 34vh); }
+  .landing__logo { width: 100%; }
   .chooser { gap: 22px; }
   .chooser__icon { width: 46px; height: 46px; }
   .chooser__icon svg { width: 20px; height: 20px; }
@@ -767,6 +773,9 @@ a:focus-visible, button:focus-visible {
   animation: chooserIn 1s ease 0.6s both;
 }
 
-
-
-
+/* Short screens - an iPhone SE is only 667px tall - need the logo and the
+   spacing pulled in further, or the hours line falls below the fold. */
+@media (max-height: 740px) {
+  .landing { padding: 7vh var(--gutter) 3vh; gap: 1.5vh; }
+  .landing__reveal { width: min(78vw, 620px, 30vh); }
+}
