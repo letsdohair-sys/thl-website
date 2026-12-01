@@ -239,11 +239,25 @@ a:focus-visible, button:focus-visible {
   height: auto;
   display: block;
 }
-.js .landing__logo { clip-path: inset(0 100% 0 0); }
+/* The logo arrives from depth: small, soft and transparent at first, then
+   settling into focus at full size. The slight overshoot past 1 stops it
+   feeling like a mechanical zoom. */
+.js .landing__logo { opacity: 0; transform: scale(0.74); }
 .landing.is-started .landing__logo {
-  animation: landingWipe 2.3s cubic-bezier(.22,.61,.24,1) 0.1s forwards;
+  animation: landingEmerge 2.2s cubic-bezier(.16,.84,.34,1) 0.15s forwards;
+  will-change: transform, filter, opacity;
 }
-@keyframes landingWipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes landingEmerge {
+  0%   { opacity: 0; transform: scale(0.74); filter: blur(12px); }
+  45%  { opacity: 1; }
+  80%  { transform: scale(1.015); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+/* Anyone who has asked for less motion gets the logo, just not the journey. */
+@media (prefers-reduced-motion: reduce) {
+  .js .landing__logo { opacity: 1; transform: none; }
+  .landing.is-started .landing__logo { animation: none; }
+}
 
 .landing__bristle {
   position: absolute;
@@ -254,10 +268,8 @@ a:focus-visible, button:focus-visible {
   left: 0;
   opacity: 0;
 }
-.landing.is-started .landing__bristle {
-  animation: landingBristle 2.3s cubic-bezier(.22,.61,.24,1) 0.1s forwards;
-}
-@keyframes landingBristle { from { left: 0; opacity: 1; } to { left: 100%; opacity: 0; } }
+.landing.is-started .landing__bristle { animation: none; opacity: 0; }
+ }
 
 /* Skip: jumps straight to the fully-revealed state, no animation, no sound */
 
@@ -275,8 +287,8 @@ a:focus-visible, button:focus-visible {
 @keyframes landingFade { to { opacity: 1; } }
 
 /* Skipped / returning visitors: land in the fully-settled state instantly,
-   no clip-path wipe, no stagger, no wait. */
-.landing.is-skipped .landing__logo   { clip-path: inset(0 0 0 0) !important; animation: none !important; }
+   no emerge, no stagger, no wait. */
+.landing.is-skipped .landing__logo   { opacity: 1 !important; transform: none !important; animation: none !important; }
 .landing.is-skipped .landing__bristle{ opacity: 0 !important; animation: none !important; }
 .landing.is-skipped .chooser__item   { opacity: 1 !important; transform: none !important; animation: none !important; }
 .landing.is-skipped .landing__scroll { opacity: 1 !important; animation: none !important; }
