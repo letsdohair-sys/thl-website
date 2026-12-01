@@ -185,6 +185,7 @@ a:focus-visible, button:focus-visible {
     position: fixed;
     top: 0; right: 0;
     height: 100vh;
+    height: 100svh;
     width: min(80vw, 340px);
     background-color: #DDCCB8;
     background-image: url('../assets/paper.jpg');
@@ -233,6 +234,7 @@ a:focus-visible, button:focus-visible {
      the whole landing on one screen. Sized by width alone it was 620px tall
      on a laptop, two thirds of the screen before anything else. */
   width: min(78vw, 620px, 40vh);
+  width: min(78vw, 620px, 40svh);
 }
 .landing__logo {
   width: 100%;
@@ -621,16 +623,25 @@ a:focus-visible, button:focus-visible {
    ============================================ */
 .landing {
   position: relative;
+  /* iOS Safari's 100vh is the height with the address bar HIDDEN, so a
+     centred, overflow-hidden section clipped the top of the logo while the
+     bar was showing. svh is the height actually visible. */
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2.4vh;
+  gap: 2.4svh;
   padding: 11vh var(--gutter) 4vh;
+  padding: 11svh var(--gutter) 4svh;
   background: transparent;
   text-align: center;
-  overflow: hidden;
+  /* Sideways only. Clipping vertically is what hid the top of the logo when
+     the section was taller than the visible area; content should overflow
+     downward into the page instead, where it can be scrolled to. */
+  overflow-x: hidden;
 }
 
 /* Icon chooser — hidden until the reveal has landed, then cascades in one by one */
@@ -710,6 +721,7 @@ a:focus-visible, button:focus-visible {
    than a second prompt. */
 .landing__hours {
   margin: 2.4vh 0 0;
+  margin: 2.4svh 0 0;
   font-family: var(--font-body);
   font-size: 0.78rem;
   letter-spacing: 0.14em;
@@ -733,6 +745,7 @@ a:focus-visible, button:focus-visible {
 
 .landing__scroll {
   margin-top: 2vh;
+  margin-top: 2svh;
   font-family: var(--font-body);
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -757,7 +770,9 @@ a:focus-visible, button:focus-visible {
   /* On a phone the logo is limited by width, not height, so the viewport-height
      cap alone does not bring the landing inside the screen. */
   .landing { gap: 1.6vh; padding: 9vh var(--gutter) 3vh; }
+  .landing { gap: 1.6svh; padding: 9svh var(--gutter) 3svh; }
   .landing__reveal { width: min(66vw, 620px, 34vh); }
+  .landing__reveal { width: min(66vw, 620px, 34svh); }
   .landing__logo { width: 100%; }
   .chooser { gap: 22px; }
   .chooser__icon { width: 46px; height: 46px; }
@@ -789,5 +804,7 @@ a:focus-visible, button:focus-visible {
    spacing pulled in further, or the hours line falls below the fold. */
 @media (max-height: 740px) {
   .landing { padding: 7vh var(--gutter) 3vh; gap: 1.5vh; }
+  .landing { padding: 7svh var(--gutter) 3svh; gap: 1.5svh; }
   .landing__reveal { width: min(78vw, 620px, 30vh); }
+  .landing__reveal { width: min(78vw, 620px, 30svh); }
 }
