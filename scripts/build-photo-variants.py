@@ -7,7 +7,7 @@ Two jobs, in this order:
    widths the grid actually renders (it shows each tile between 165 and
    447 CSS px, so the 1100px originals are far larger than any screen
    needs).
-2. Rewrite each <img> in gallery.html as a <picture> whose srcset is
+2. Rewrite each <img> in the gallery pages as a <picture> whose srcset is
    derived from that img's own src.
 
 Step 2 is the reason this is safe to run on every push. The img src is
@@ -33,7 +33,7 @@ except ImportError:
 # encoded a little harder; below q=74 the saving flattens out.
 WIDTHS = {400: 82, 600: 82, 1000: 74}
 OUT_DIR = os.path.join("assets", "photos", "webp")
-PAGE = "gallery.html"
+PAGES = ["gallery.html", "balayage-smyrna.html"]
 
 # Pillow moved these onto Image.Resampling; the old alias still works but
 # pinning to neither keeps this running on whatever CI installs.
@@ -89,25 +89,29 @@ def sync_markup(html):
 
 
 def main():
-    if not os.path.isdir("assets/photos") or not os.path.exists(PAGE):
+    if not os.path.isdir("assets/photos") or not any(os.path.exists(p) for p in PAGES):
         sys.exit("Run this from the repository root.")
 
-    before = open(PAGE, encoding="utf-8").read()
+    pages = [p for p in PAGES if os.path.exists(p)]
     stems = []
-    for stem in PHOTO_IMG.findall(PICTURE.sub(lambda m: m.group(1), before)):
-        if stem[0] not in stems:
-            stems.append(stem[0])
-    print(f"{len(stems)} photos referenced by {PAGE}")
+    for page in pages:
+        plain = PICTURE.sub(lambda m: m.group(1), open(page, encoding="utf-8").read())
+        for stem, _ in PHOTO_IMG.findall(plain):
+            if stem not in stems:
+                stems.append(stem)
+    print(f"{len(stems)} photos referenced by {', '.join(pages)}")
 
     made = build_variants(stems)
     print(f"{made} variant(s) written" if made else "variants already up to date")
 
-    after = sync_markup(before)
-    if after != before:
-        open(PAGE, "w", encoding="utf-8").write(after)
-        print(f"{PAGE} markup updated")
-    else:
-        print(f"{PAGE} markup already correct")
+    for page in pages:
+        before = open(page, encoding="utf-8").read()
+        after = sync_markup(before)
+        if after != before:
+            open(page, "w", encoding="utf-8").write(after)
+            print(f"{page} markup updated")
+        else:
+            print(f"{page} markup already correct")
 
 
 if __name__ == "__main__":
