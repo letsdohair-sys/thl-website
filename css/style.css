@@ -635,7 +635,7 @@ a:focus-visible, button:focus-visible {
   gap: 2.4vh;
   gap: 2.4svh;
   padding: 11vh var(--gutter) 4vh;
-  padding: max(104px, 11svh) var(--gutter) 4svh;
+  padding: max(calc(var(--nav-h, 88px) + 26px), 11svh) var(--gutter) 4svh;
   background: transparent;
   text-align: center;
   /* Sideways only. Clipping vertically is what hid the top of the logo when
@@ -770,7 +770,7 @@ a:focus-visible, button:focus-visible {
   /* On a phone the logo is limited by width, not height, so the viewport-height
      cap alone does not bring the landing inside the screen. */
   .landing { gap: 1.6vh; padding: 9vh var(--gutter) 3vh; }
-  .landing { gap: 1.6svh; padding: max(100px, 9svh) var(--gutter) 3svh; }
+  .landing { gap: 1.6svh; padding: max(calc(var(--nav-h, 88px) + 22px), 9svh) var(--gutter) 3svh; }
   .landing__reveal { width: min(66vw, 620px, 34vh); }
   .landing__reveal { width: min(66vw, 620px, 34svh); }
   .landing__logo { width: 100%; }
@@ -804,7 +804,7 @@ a:focus-visible, button:focus-visible {
    spacing pulled in further, or the hours line falls below the fold. */
 @media (max-height: 740px) {
   .landing { padding: 7vh var(--gutter) 3vh; gap: 1.5vh; }
-  .landing { padding: max(98px, 7svh) var(--gutter) 3svh; gap: 1.5svh; }
+  .landing { padding: max(calc(var(--nav-h, 88px) + 18px), 7svh) var(--gutter) 3svh; gap: 1.5svh; }
   .landing__reveal { width: min(78vw, 620px, 30vh); }
   .landing__reveal { width: min(78vw, 620px, 30svh); }
 }

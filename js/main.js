@@ -1,3 +1,20 @@
+// The landing must clear the fixed header. Its height varies with device and
+// with the reader's text-size setting, so measure it rather than assume: a
+// hard-coded value left the logo tucked under the header on some phones.
+(function () {
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  const setNavHeight = () => {
+    document.documentElement.style.setProperty('--nav-h', Math.ceil(nav.getBoundingClientRect().height) + 'px');
+  };
+  setNavHeight();
+  window.addEventListener('resize', setNavHeight, { passive: true });
+  window.addEventListener('orientationchange', setNavHeight, { passive: true });
+  // Fonts load after first paint and can change the header's height.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavHeight);
+  if (window.ResizeObserver) new ResizeObserver(setNavHeight).observe(nav);
+})();
+
 // Nav scroll state + mobile toggle
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.nav');
