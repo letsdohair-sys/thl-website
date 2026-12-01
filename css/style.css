@@ -647,6 +647,23 @@ a:focus-visible, button:focus-visible {
 }
 .reach__cancel:hover { color: var(--ink); }
 
+/* Links inside body copy. The global reset strips every link of colour and
+   underline, which suits the nav and the footer but makes an in-content link
+   indistinguishable from the sentence around it. A gold rule under the words
+   marks it without recolouring the text, so the text keeps its own contrast
+   and the link is signalled by more than colour alone. */
+main p a:not(.btn):not(.link-rule),
+main li a:not(.btn):not(.link-rule) {
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 1px;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+main p a:not(.btn):not(.link-rule):hover,
+main li a:not(.btn):not(.link-rule):hover {
+  color: var(--gold);
+  border-bottom-color: var(--ink);
+}
+
 /* Asymmetric feature row — image bleeds wider than the text */
 .feature {
   display: grid;
