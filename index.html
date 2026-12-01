@@ -55,11 +55,26 @@
     "longitude": -84.4851655
   },
   "areaServed": [
-    {"@type":"City","name":"Smyrna"},
-    {"@type":"City","name":"Vinings"},
-    {"@type":"City","name":"Marietta"},
-    {"@type":"City","name":"Atlanta"},
-    {"@type":"City","name":"Alpharetta"}
+    {
+      "@type": "City",
+      "name": "Smyrna"
+    },
+    {
+      "@type": "City",
+      "name": "Vinings"
+    },
+    {
+      "@type": "City",
+      "name": "Marietta"
+    },
+    {
+      "@type": "City",
+      "name": "Atlanta"
+    },
+    {
+      "@type": "City",
+      "name": "Alpharetta"
+    }
   ],
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -68,21 +83,274 @@
     "bestRating": "5"
   },
   "makesOffer": [
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Balayage"},"priceCurrency":"USD","price":"250"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Full Highlights"},"priceCurrency":"USD","price":"220"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Partial Highlights"},"priceCurrency":"USD","price":"180"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"All Over Color"},"priceCurrency":"USD","price":"150"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Color Retouch"},"priceCurrency":"USD","price":"120"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Women's Haircut"},"priceCurrency":"USD","price":"80"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Men's Haircut"},"priceCurrency":"USD","price":"55"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Keratin Smoothing Treatment"},"priceCurrency":"USD","price":"250"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Luxury Head Spa Ritual"}}
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Consultation",
+        "category": "Consultation"
+      },
+      "priceCurrency": "USD",
+      "price": "0"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Women's Cut",
+        "category": "Haircuts & Styles"
+      },
+      "priceCurrency": "USD",
+      "price": "80"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Men's Cut",
+        "category": "Haircuts & Styles"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "55",
+        "maxPrice": "80"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Shampoo & Blow-dry",
+        "category": "Haircuts & Styles"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "50",
+        "maxPrice": "80"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Balayage",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "250",
+        "maxPrice": "300"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Full Highlights",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "220",
+        "maxPrice": "260"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Partial Highlights",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "180",
+        "maxPrice": "200"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "All Over Color",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "150",
+        "maxPrice": "190"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Color Retouch",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "120",
+        "maxPrice": "160"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "All Over Color + Full Highlights",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "300",
+        "maxPrice": "350"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Color Retouch + Full Highlights",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "250",
+        "maxPrice": "280"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Color Retouch + Partial Highlights",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "210",
+        "maxPrice": "250"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Glazing / Toner",
+        "category": "Coloring Services"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "80",
+        "maxPrice": "100"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Creative & Vivid Color",
+        "category": "Coloring Services"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Platinum & Blonde Transformations",
+        "category": "Coloring Services"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Men's Color",
+        "category": "Coloring Services"
+      },
+      "priceCurrency": "USD",
+      "price": "80"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Keratin Smoothing Treatment",
+        "category": "Keratin & Treatments"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "250",
+        "maxPrice": "400"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Conditioning Treatment",
+        "category": "Keratin & Treatments"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": "25",
+        "maxPrice": "35"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Luxury Head Spa Ritual",
+        "category": "Head Spa Rituals"
+      }
+    }
   ],
-  "knowsAbout": ["Balayage","Color correction","Precision cutting","Keratin smoothing","South Asian hair","Coarse hair","Fine hair","Color-treated hair","Grey blending","Head spa","Vivid color","Platinum blonde","Blonde transformation"],
+  "knowsAbout": [
+    "Balayage",
+    "Color correction",
+    "Precision cutting",
+    "Keratin smoothing",
+    "South Asian hair",
+    "Coarse hair",
+    "Fine hair",
+    "Color-treated hair",
+    "Grey blending",
+    "Head spa",
+    "Vivid color",
+    "Platinum blonde",
+    "Blonde transformation"
+  ],
   "potentialAction": {
     "@type": "ReserveAction",
-    "target": {"@type":"EntryPoint","urlTemplate":"https://www.salonlofts.com/nickita_thakkar/schedule","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform","https://schema.org/IOSPlatform","https://schema.org/AndroidPlatform"]},
-    "result": {"@type":"Reservation","name":"Hair appointment"}
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.salonlofts.com/nickita_thakkar/schedule",
+      "actionPlatform": [
+        "https://schema.org/DesktopWebPlatform",
+        "https://schema.org/MobileWebPlatform",
+        "https://schema.org/IOSPlatform",
+        "https://schema.org/AndroidPlatform"
+      ]
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "Hair appointment"
+    }
   },
   "sameAs": [
     "https://www.instagram.com/thehairloungebynickita",
