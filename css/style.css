@@ -588,6 +588,55 @@ a:focus-visible, button:focus-visible {
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
 
+/* After-hours: call or text */
+.reach {
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 34px 34px 26px;
+  max-width: 320px;
+  width: calc(100% - 44px);
+  text-align: center;
+}
+.reach::backdrop { background: rgba(26,21,14,0.55); }
+.reach__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0 0 4px;
+}
+.reach__number {
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: 0 0 22px;
+}
+.reach__actions { display: flex; gap: 12px; }
+.reach__btn {
+  flex: 1;
+  padding: 13px 0;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background 0.3s, color 0.3s;
+}
+.reach__btn:hover { background: var(--ink); color: var(--paper); }
+.reach__cancel {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+.reach__cancel:hover { color: var(--ink); }
+
 /* Asymmetric feature row — image bleeds wider than the text */
 .feature {
   display: grid;

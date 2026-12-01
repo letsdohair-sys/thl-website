@@ -96,6 +96,45 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStorage.setItem('thl-intro-seen', '1');
   }
 
+  // ---- After-hours: offer a call or a text ----
+  // The link stays a plain tel: href, so if this never runs - no JS, an old
+  // browser, a crawler - tapping it still dials. The choice is an addition,
+  // never a dependency.
+  const afterHours = Array.from(document.querySelectorAll('a[href^="tel:"]'))
+    .filter(a => /after-hours/i.test(a.textContent));
+
+  if (afterHours.length && window.HTMLDialogElement &&
+      typeof document.createElement('dialog').showModal === 'function') {
+    const tel = afterHours[0].getAttribute('href');
+    const raw = tel.slice(4);
+    const digits = raw.replace(/\D/g, '').replace(/^1/, '');
+    const pretty = digits.length === 10
+      ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
+      : raw;
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'reach';
+    dialog.innerHTML = `
+      <h2 class="reach__title">After-hours by request</h2>
+      <p class="reach__number">${pretty}</p>
+      <div class="reach__actions">
+        <a class="reach__btn" href="${tel}">Call</a>
+        <a class="reach__btn" href="sms:${raw}">Text</a>
+      </div>
+      <button class="reach__cancel" type="button">Cancel</button>`;
+    document.body.appendChild(dialog);
+
+    const close = () => dialog.close();
+    dialog.querySelector('.reach__cancel').addEventListener('click', close);
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+    dialog.querySelectorAll('.reach__btn').forEach(a => a.addEventListener('click', close));
+
+    afterHours.forEach(a => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      dialog.showModal();
+    }));
+  }
+
   // ---- Scroll reveal ----
   const revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length) {
