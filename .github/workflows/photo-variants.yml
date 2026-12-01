@@ -1,0 +1,52 @@
+name: Build gallery photo variants
+
+# Photos get added straight through GitHub, so this does the follow-up work
+# that would otherwise have to be remembered: build the WebP sizes for any
+# new photo, and point each figure's srcset at its own img src.
+#
+# That second part matters more than it sounds. The usual way to add a photo
+# is to copy the figure above it and change the filename — which leaves the
+# srcset pointing at the photo it was copied from, and the wrong picture on
+# the page. The script rewrites every srcset from its img src, so that fixes
+# itself.
+#
+# No loop risk: a push made with GITHUB_TOKEN does not start another run.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/photos/**'
+      - 'gallery.html'
+      - 'scripts/build-photo-variants.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  variants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+
+      - name: Build variants and sync the markup
+        run: python3 scripts/build-photo-variants.py
+
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/photos/webp gallery.html
+            git commit -m "Build gallery photo variants (automated)"
+            git push
+          else
+            echo "Nothing to do."
+          fi
