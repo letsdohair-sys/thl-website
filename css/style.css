@@ -67,6 +67,7 @@ h1, h2, h3, h4 {
 .nav__links,
 .btn,
 .footer h4,
+.footer__heading,
 .path-card span,
 .service-group-title,
 .testimonial__name {
@@ -494,7 +495,10 @@ a:focus-visible, button:focus-visible {
 .footer { padding: 100px var(--gutter) 44px; background: transparent; border-top: 1px solid var(--rule); }
 .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 56px; margin-bottom: 76px; }
 @media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr; gap: 40px; } }
-.footer h4 { font-size: 0.76rem; color: var(--ink-faint); margin-bottom: 24px; }
+.footer h4,
+/* h2 in markup so the heading order does not skip a level; the look is unchanged,
+   including the line-height the display-heading rule would otherwise tighten */
+.footer__heading { font-size: 0.76rem; color: var(--ink-faint); margin-bottom: 24px; line-height: 1.8; }
 .footer p, .footer a { font-size: 0.86rem; color: var(--ink-soft); }
 .footer a:hover { color: var(--ink); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
