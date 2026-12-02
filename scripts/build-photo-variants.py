@@ -33,7 +33,7 @@ except ImportError:
 # encoded a little harder; below q=74 the saving flattens out.
 WIDTHS = {400: 82, 600: 82, 1000: 74}
 OUT_DIR = os.path.join("assets", "photos", "webp")
-PAGES = ["gallery.html", "balayage-smyrna.html"]
+PAGES = ["gallery.html", "balayage-smyrna.html", "precision-cut-smyrna.html"]
 
 # Pillow moved these onto Image.Resampling; the old alias still works but
 # pinning to neither keeps this running on whatever CI installs.
