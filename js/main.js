@@ -96,16 +96,15 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStorage.setItem('thl-intro-seen', '1');
   }
 
-  // ---- After-hours: offer a call or a text ----
+  // ---- Every phone number: offer a call or a text ----
   // The link stays a plain tel: href, so if this never runs - no JS, an old
   // browser, a crawler - tapping it still dials. The choice is an addition,
   // never a dependency.
-  const afterHours = Array.from(document.querySelectorAll('a[href^="tel:"]'))
-    .filter(a => /after-hours/i.test(a.textContent));
+  const phoneLinks = Array.from(document.querySelectorAll('a[href^="tel:"]'));
 
-  if (afterHours.length && window.HTMLDialogElement &&
+  if (phoneLinks.length && window.HTMLDialogElement &&
       typeof document.createElement('dialog').showModal === 'function') {
-    const tel = afterHours[0].getAttribute('href');
+    const tel = phoneLinks[0].getAttribute('href');
     const raw = tel.slice(4);
     const digits = raw.replace(/\D/g, '').replace(/^1/, '');
     const pretty = digits.length === 10
@@ -115,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dialog = document.createElement('dialog');
     dialog.className = 'reach';
     dialog.innerHTML = `
-      <h2 class="reach__title">After-hours by request</h2>
+      <h2 class="reach__title">Call or text</h2>
       <p class="reach__number">${pretty}</p>
       <div class="reach__actions">
         <a class="reach__btn" href="${tel}">Call</a>
@@ -129,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
     dialog.querySelectorAll('.reach__btn').forEach(a => a.addEventListener('click', close));
 
-    afterHours.forEach(a => a.addEventListener('click', (e) => {
+    phoneLinks.forEach(a => a.addEventListener('click', (e) => {
       e.preventDefault();
       dialog.showModal();
     }));
