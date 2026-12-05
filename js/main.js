@@ -134,6 +134,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }
 
+  // ---- Booking click tracking ----
+  // Booking itself happens on Salon Lofts (hair) and Mangomint (head spa).
+  // Both are third-party, so the click is the last thing this site can
+  // measure — a completed booking is only visible inside those systems.
+  // Named rather than left to GA4's generic outbound click so it reads as a
+  // number per page in Reports > Engagement > Events.
+  const bookingLinks = document.querySelectorAll(
+    'a[href*="salonlofts.com"], a[href*="booking.mangomint.com"]'
+  );
+  bookingLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      if (typeof window.gtag !== 'function') return;
+      const isHair = a.href.indexOf('salonlofts.com') !== -1;
+      window.gtag('event', 'book_click', {
+        booking_platform: isHair ? 'salon_lofts' : 'mangomint',
+        booking_service:  isHair ? 'hair' : 'head_spa',
+        source_page:      window.location.pathname.replace(/^\//, '') || 'index.html',
+        link_text:        (a.textContent || '').trim().slice(0, 60),
+        transport_type:   'beacon'
+      });
+    });
+  });
+
   // ---- Scroll reveal ----
   const revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length) {
