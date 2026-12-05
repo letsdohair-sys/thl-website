@@ -151,8 +151,12 @@ document.addEventListener('DOMContentLoaded', () => {
       // it survives the new tab opening; failures are swallowed, because a
       // counter must never get in the way of someone booking.
       try {
-        const ping = 'https://us-central1-thl-3cdd0.cloudfunctions.net/recordVisit?c=' +
-                     (isHair ? 'hair' : 'head_spa');
+        // p= is for the function as currently deployed, which ignores c= and
+        // would otherwise file a click with no path as a homepage view. The
+        // updated function returns on c= before it ever reads p.
+        const kind = isHair ? 'hair' : 'head_spa';
+        const ping = 'https://us-central1-thl-3cdd0.cloudfunctions.net/recordVisit' +
+                     '?c=' + kind + '&p=' + encodeURIComponent('/_click-' + kind.replace('_', '-'));
         if (window.fetch) {
           fetch(ping, { method: 'GET', mode: 'cors', keepalive: true, cache: 'no-store' })
             .catch(() => {});

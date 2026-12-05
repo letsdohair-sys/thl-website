@@ -256,17 +256,34 @@
       }, 0);
     }
 
+    // Clicks recorded before the function understood c= arrive as page keys
+    // and were counted as page views. Recognise them, so the numbers read the
+    // same either side of that deploy.
+    var LEGACY_CLICK = { "click-hair": "hair", "click-head-spa": "head_spa" };
+    function legacyClicks(keys) {
+      return keys.reduce(function (acc, k) {
+        var d = byDate[k];
+        if (!d || !d.pages) return acc;
+        return acc + Object.keys(LEGACY_CLICK).reduce(function (a, c) {
+          return a + (d.pages[c] || 0);
+        }, 0);
+      }, 0);
+    }
+
     // ---- headline tiles ----
     var today = [dayKey(0)], week = lastNKeys(7), month = lastNKeys(30);
     el("t-today").textContent = nice(sum(today, "visitors"));
-    el("t-today-views").textContent = nice(sum(today, "views")) + " page views";
+    el("t-today-views").textContent = nice(sum(today, "views") - legacyClicks(today)) + " page views";
     el("t-week").textContent = nice(sum(week, "visitors"));
-    el("t-week-views").textContent = nice(sum(week, "views")) + " page views";
+    el("t-week-views").textContent = nice(sum(week, "views") - legacyClicks(week)) + " page views";
     el("t-month").textContent = nice(sum(month, "visitors"));
-    el("t-month-views").textContent = nice(sum(month, "views")) + " page views";
+    el("t-month-views").textContent = nice(sum(month, "views") - legacyClicks(month)) + " page views";
 
     var allV = 0, allW = 0;
-    days.forEach(function (d) { allV += d.visitors || 0; allW += d.views || 0; });
+    days.forEach(function (d) {
+      allV += d.visitors || 0;
+      allW += (d.views || 0) - legacyClicks([d.date]);
+    });
     el("t-all").textContent = nice(allV);
     el("t-all-views").textContent = nice(allW) + " page views";
 
@@ -333,6 +350,15 @@
         clickTotals[c] = (clickTotals[c] || 0) + d.clicks[c];
       });
     });
+    month.forEach(function (k) {
+      var d = byDate[k];
+      if (!d || !d.pages) return;
+      Object.keys(LEGACY_CLICK).forEach(function (c) {
+        if (!d.pages[c]) return;
+        var kind = LEGACY_CLICK[c];
+        clickTotals[kind] = (clickTotals[kind] || 0) + d.pages[c];
+      });
+    });
     var clickRanked = Object.keys(clickTotals)
       .filter(function (c) { return clickTotals[c] > 0; })
       .sort(function (a, b) { return clickTotals[b] - clickTotals[a]; });
@@ -353,6 +379,7 @@
       var d = byDate[k];
       if (!d || !d.pages) return;
       Object.keys(d.pages).forEach(function (p) {
+        if (LEGACY_CLICK[p]) return;   // a booking click, not a page
         var k = foldKey(p);
         totals[k] = (totals[k] || 0) + d.pages[p];
       });
