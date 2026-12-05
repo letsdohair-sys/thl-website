@@ -206,8 +206,14 @@
 
   var PAGE_NAMES = {
     home: "Home", about: "About", services: "Services", gallery: "Photos",
-    testimonials: "Testimonials", book: "Book Now", "sound-preview": "Sound preview"
+    testimonials: "Testimonials", book: "Book Now", "sound-preview": "Sound preview",
+    "balayage-smyrna": "Balayage", "precision-cut-smyrna": "Precision Cutting",
+    "keratin-smyrna": "Keratin Smoothing", "head-spa-smyrna": "Head Spa"
   };
+
+  // "/" is recorded as "home" but "/index.html" as "index", so the homepage
+  // arrives split across two keys. Fold them together when counting.
+  function foldKey(k) { return k === "index" ? "home" : k; }
 
   function el(id) { return document.getElementById(id); }
   function nice(n) { return (n || 0).toLocaleString(); }
@@ -308,7 +314,8 @@
       var d = byDate[k];
       if (!d || !d.pages) return;
       Object.keys(d.pages).forEach(function (p) {
-        totals[p] = (totals[p] || 0) + d.pages[p];
+        var k = foldKey(p);
+        totals[k] = (totals[k] || 0) + d.pages[p];
       });
     });
     var ranked = Object.keys(totals)

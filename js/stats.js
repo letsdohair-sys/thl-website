@@ -29,8 +29,12 @@
       // Private browsing or blocked storage: still count the view.
     }
 
+    // Send "/" for the homepage however it was reached, so "/" and
+    // "/index.html" do not land in two separate buckets on the server.
+    var path = location.pathname.replace(/\/index\.html?$/i, "/");
+
     var url = ENDPOINT +
-      "?p=" + encodeURIComponent(location.pathname) +
+      "?p=" + encodeURIComponent(path) +
       (firstToday ? "&u=1" : "");
 
     // keepalive so the request survives the visitor navigating away.
