@@ -38,11 +38,37 @@
       (firstToday ? "&u=1" : "");
 
     // keepalive so the request survives the visitor navigating away.
-    if (window.fetch) {
-      fetch(url, { method: "GET", mode: "cors", keepalive: true, cache: "no-store" })
-        .catch(function () {});
-    } else {
-      new Image().src = url;
+    function send(u) {
+      if (window.fetch) {
+        fetch(u, { method: "GET", mode: "cors", keepalive: true, cache: "no-store" })
+          .catch(function () {});
+      } else {
+        new Image().src = u;
+      }
+    }
+
+    send(url);
+
+    // Where they came from, recorded once per visitor per day on the page
+    // they arrived at — the same unit as "visitors", so the two agree.
+    // Moving between pages of this site is not a source and is skipped.
+    if (firstToday) {
+      var from = (function () {
+        var r = document.referrer || "";
+        if (!r) return "direct";
+        var host;
+        try { host = new URL(r).hostname.toLowerCase(); } catch (e) { return "other"; }
+        if (host === location.hostname) return "";
+        if (/(^|\.)instagram\.com$/.test(host)) return "instagram";
+        if (/(^|\.)facebook\.com$|(^|\.)fb\.(com|me)$/.test(host)) return "facebook";
+        if (/(^|\.)google\./.test(host)) return "google";
+        return "other";
+      })();
+
+      if (from) {
+        // p= is for the function as currently deployed, which ignores s=.
+        send(ENDPOINT + "?s=" + from + "&p=" + encodeURIComponent("/_from-" + from));
+      }
     }
   } catch (e) {
     /* counting must never break the page */

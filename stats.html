@@ -193,6 +193,22 @@
       </p>
     </div>
 
+    <div class="section" id="sources-section" hidden>
+      <h2>Where visitors come from</h2>
+      <p class="section__note">Last 30 days. Counted once per person per day, on the page they arrived at.</p>
+      <table>
+        <thead>
+          <tr><th>Source</th><th></th><th class="num">Visitors</th></tr>
+        </thead>
+        <tbody id="sources"></tbody>
+      </table>
+      <p class="section__note" style="margin-top:18px;">
+        &ldquo;Direct&rdquo; means they typed the address, used a bookmark, or came
+        from somewhere that doesn&rsquo;t say where it was &mdash; some app links
+        arrive that way.
+      </p>
+    </div>
+
     <div class="section">
       <h2>Most-viewed pages</h2>
       <p class="section__note">Last 30 days.</p>
@@ -260,12 +276,17 @@
     // and were counted as page views. Recognise them, so the numbers read the
     // same either side of that deploy.
     var LEGACY_CLICK = { "click-hair": "hair", "click-head-spa": "head_spa" };
+    var LEGACY_SOURCE = {
+      "from-instagram": "instagram", "from-facebook": "facebook",
+      "from-google": "google", "from-direct": "direct", "from-other": "other"
+    };
+    function isExtra(k) { return !!(LEGACY_CLICK[k] || LEGACY_SOURCE[k]); }
     function legacyClicks(keys) {
       return keys.reduce(function (acc, k) {
         var d = byDate[k];
         if (!d || !d.pages) return acc;
-        return acc + Object.keys(LEGACY_CLICK).reduce(function (a, c) {
-          return a + (d.pages[c] || 0);
+        return acc + Object.keys(d.pages).reduce(function (a, c) {
+          return a + (isExtra(c) ? d.pages[c] : 0);
         }, 0);
       }, 0);
     }
@@ -373,13 +394,45 @@
       el("clicks-section").hidden = false;
     }
 
+    // ---- where visitors come from ----
+    var SOURCE_NAMES = {
+      instagram: "Instagram", facebook: "Facebook", google: "Google",
+      direct: "Direct", other: "Other sites"
+    };
+    var srcTotals = {};
+    month.forEach(function (k) {
+      var d = byDate[k];
+      if (!d) return;
+      if (d.sources) Object.keys(d.sources).forEach(function (c) {
+        srcTotals[c] = (srcTotals[c] || 0) + d.sources[c];
+      });
+      if (d.pages) Object.keys(LEGACY_SOURCE).forEach(function (c) {
+        if (!d.pages[c]) return;
+        var kind = LEGACY_SOURCE[c];
+        srcTotals[kind] = (srcTotals[kind] || 0) + d.pages[c];
+      });
+    });
+    var srcRanked = Object.keys(srcTotals)
+      .filter(function (c) { return srcTotals[c] > 0; })
+      .sort(function (a, b) { return srcTotals[b] - srcTotals[a]; });
+    if (srcRanked.length) {
+      var sTop = srcTotals[srcRanked[0]] || 1;
+      el("sources").innerHTML = srcRanked.map(function (c) {
+        return "<tr><td>" + (SOURCE_NAMES[c] || c) +
+          "</td><td class='meter-cell'><span class='meter' style='width:" +
+          Math.max(3, (srcTotals[c] / sTop) * 100) + "%'></span></td><td class='num'>" +
+          nice(srcTotals[c]) + "</td></tr>";
+      }).join("");
+      el("sources-section").hidden = false;
+    }
+
     // ---- most-viewed pages ----
     var totals = {};
     month.forEach(function (k) {
       var d = byDate[k];
       if (!d || !d.pages) return;
       Object.keys(d.pages).forEach(function (p) {
-        if (LEGACY_CLICK[p]) return;   // a booking click, not a page
+        if (isExtra(p)) return;   // a click or a source, not a page
         var k = foldKey(p);
         totals[k] = (totals[k] || 0) + d.pages[p];
       });
