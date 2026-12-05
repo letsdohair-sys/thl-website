@@ -145,8 +145,23 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   bookingLinks.forEach(a => {
     a.addEventListener('click', () => {
-      if (typeof window.gtag !== 'function') return;
       const isHair = a.href.indexOf('salonlofts.com') !== -1;
+
+      // Also count it on the private stats page's own counter. keepalive so
+      // it survives the new tab opening; failures are swallowed, because a
+      // counter must never get in the way of someone booking.
+      try {
+        const ping = 'https://us-central1-thl-3cdd0.cloudfunctions.net/recordVisit?c=' +
+                     (isHair ? 'hair' : 'head_spa');
+        if (window.fetch) {
+          fetch(ping, { method: 'GET', mode: 'cors', keepalive: true, cache: 'no-store' })
+            .catch(() => {});
+        } else {
+          new Image().src = ping;
+        }
+      } catch (e) { /* never block the booking */ }
+
+      if (typeof window.gtag !== 'function') return;
       window.gtag('event', 'book_click', {
         booking_platform: isHair ? 'salon_lofts' : 'mangomint',
         booking_service:  isHair ? 'hair' : 'head_spa',

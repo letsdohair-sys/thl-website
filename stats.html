@@ -178,6 +178,21 @@
       <div class="datatable" id="datatable" hidden></div>
     </div>
 
+    <div class="section" id="clicks-section" hidden>
+      <h2>Booking clicks</h2>
+      <p class="section__note">Last 30 days. Someone leaving your site for a booking calendar.</p>
+      <table>
+        <thead>
+          <tr><th>Service</th><th></th><th class="num">Clicks</th></tr>
+        </thead>
+        <tbody id="clicks"></tbody>
+      </table>
+      <p class="section__note" style="margin-top:18px;">
+        This counts people who went to book, not bookings made &mdash; once they
+        reach Salon Lofts or Mangomint, those systems stop telling us anything.
+      </p>
+    </div>
+
     <div class="section">
       <h2>Most-viewed pages</h2>
       <p class="section__note">Last 30 days.</p>
@@ -307,6 +322,30 @@
     el("datatable").innerHTML =
       "<table><thead><tr><th>Day</th><th class='num'>Visitors</th></tr></thead><tbody>" +
       rows + "</tbody></table>";
+
+    // ---- booking clicks ----
+    var CLICK_NAMES = { hair: "Hair \u2014 Salon Lofts", head_spa: "Head Spa \u2014 Mangomint" };
+    var clickTotals = {};
+    month.forEach(function (k) {
+      var d = byDate[k];
+      if (!d || !d.clicks) return;
+      Object.keys(d.clicks).forEach(function (c) {
+        clickTotals[c] = (clickTotals[c] || 0) + d.clicks[c];
+      });
+    });
+    var clickRanked = Object.keys(clickTotals)
+      .filter(function (c) { return clickTotals[c] > 0; })
+      .sort(function (a, b) { return clickTotals[b] - clickTotals[a]; });
+    if (clickRanked.length) {
+      var cTop = clickTotals[clickRanked[0]] || 1;
+      el("clicks").innerHTML = clickRanked.map(function (c) {
+        return "<tr><td>" + (CLICK_NAMES[c] || c) +
+          "</td><td class='meter-cell'><span class='meter' style='width:" +
+          Math.max(3, (clickTotals[c] / cTop) * 100) + "%'></span></td><td class='num'>" +
+          nice(clickTotals[c]) + "</td></tr>";
+      }).join("");
+      el("clicks-section").hidden = false;
+    }
 
     // ---- most-viewed pages ----
     var totals = {};
